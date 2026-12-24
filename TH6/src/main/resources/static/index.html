@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SOA - Quy trình bán hàng TH6</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">SOA · THỰC HÀNH 6</p>
+      <h1>Quy trình bán hàng</h1>
+      <p class="muted">Kết nối dịch vụ sản phẩm, đơn hàng và báo cáo.</p>
+    </div>
+    <form id="auth-form" class="auth">
+      <label for="token">JWT token</label>
+      <div class="auth-row">
+        <input id="token" type="password" placeholder="Dán token (có hoặc không có Bearer)" autocomplete="off" required>
+        <button type="submit" class="button secondary">Kết nối</button>
+      </div>
+      <small>Token chỉ dùng trong phiên hiện tại, không lưu lại.</small>
+    </form>
+  </header>
+
+  <main>
+    <section class="toolbar">
+      <div>
+        <h2>Sản phẩm</h2>
+        <p class="muted">Chọn sản phẩm và số lượng để tạo đơn hàng.</p>
+      </div>
+      <button id="refresh-products" class="button secondary" type="button">Tải lại sản phẩm</button>
+    </section>
+    <div id="notice" class="notice hidden" role="status"></div>
+    <section id="products" class="product-grid" aria-live="polite"></section>
+
+    <section class="checkout-layout">
+      <form id="customer-form" class="panel">
+        <h2>Thông tin khách hàng</h2>
+        <label for="customer-name">Họ tên</label>
+        <input id="customer-name" name="customerName" required maxlength="120">
+        <label for="customer-email">Email</label>
+        <input id="customer-email" name="customerEmail" type="email" required maxlength="255">
+        <button class="button primary wide" type="submit">Đặt hàng</button>
+      </form>
+      <section class="panel cart-panel">
+        <div class="section-title">
+          <h2>Giỏ hàng</h2>
+          <button id="clear-cart" type="button" class="text-button">Xóa giỏ</button>
+        </div>
+        <div id="cart"><p class="muted">Chưa có sản phẩm nào.</p></div>
+        <div class="total-row"><span>Tổng cộng</span><strong id="cart-total">0 ₫</strong></div>
+      </section>
+    </section>
+
+    <section class="panel">
+      <div class="section-title">
+        <div>
+          <h2>Thống kê</h2>
+          <p class="muted">Báo cáo đơn hàng và sản phẩm từ dịch vụ báo cáo.</p>
+        </div>
+        <button id="load-reports" type="button" class="button secondary">Tải báo cáo</button>
+      </div>
+      <div class="reports-grid">
+        <div>
+          <div class="section-title">
+            <h3>Đơn hàng</h3>
+            <form id="order-report-search" class="search-form">
+              <input id="order-report-id" type="number" min="1" placeholder="Mã báo cáo" aria-label="Mã báo cáo đơn hàng" required>
+              <button class="button secondary" type="submit">Tra cứu</button>
+            </form>
+          </div>
+          <div id="order-reports" class="report-list muted">Chưa tải báo cáo.</div>
+        </div>
+        <div>
+          <div class="section-title">
+            <h3>Sản phẩm</h3>
+            <form id="product-report-search" class="search-form">
+              <input id="product-report-id" type="number" min="1" placeholder="Mã báo cáo" aria-label="Mã báo cáo sản phẩm" required>
+              <button class="button secondary" type="submit">Tra cứu</button>
+            </form>
+          </div>
+          <div id="product-reports" class="report-list muted">Chưa tải báo cáo.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Cập nhật trạng thái đơn hàng</h2>
+      <p class="muted">Dùng sau khi quy trình thanh toán hoặc vận chuyển hoàn tất.</p>
+      <form id="status-form" class="status-form">
+        <label for="status-order-id">Mã đơn hàng</label>
+        <input id="status-order-id" type="number" min="1" required>
+        <label for="order-status">Trạng thái</label>
+        <select id="order-status">
+          <option value="completed">completed</option>
+          <option value="pending">pending</option>
+          <option value="cancelled">cancelled</option>
+        </select>
+        <button class="button primary" type="submit">Cập nhật</button>
+      </form>
+    </section>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>
